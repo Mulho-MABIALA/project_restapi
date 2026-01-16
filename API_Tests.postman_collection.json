@@ -1,0 +1,87 @@
+{
+  "info": {
+    "name": "API REST - Gestion Utilisateurs",
+    "description": "Collection Postman pour tester l'API REST de gestion des utilisateurs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET - Récupérer tous les utilisateurs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/users",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["users"]
+        },
+        "description": "Récupère la liste de tous les utilisateurs dans la base de données"
+      }
+    },
+    {
+      "name": "POST - Créer un utilisateur",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Jean Dupont\",\n  \"email\": \"jean.dupont@example.com\",\n  \"age\": 30,\n  \"phone\": \"0123456789\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/users",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["users"]
+        },
+        "description": "Crée un nouvel utilisateur avec les données fournies dans le corps de la requête"
+      }
+    },
+    {
+      "name": "PUT - Modifier un utilisateur",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"age\": 31,\n  \"phone\": \"0987654321\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/users/{{user_id}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["users", "{{user_id}}"]
+        },
+        "description": "Modifie les informations d'un utilisateur existant. Remplacez {{user_id}} par l'ID réel de l'utilisateur"
+      }
+    },
+    {
+      "name": "DELETE - Supprimer un utilisateur",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/users/{{user_id}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["users", "{{user_id}}"]
+        },
+        "description": "Supprime un utilisateur de la base de données. Remplacez {{user_id}} par l'ID réel de l'utilisateur"
+      }
+    }
+  ]
+}
